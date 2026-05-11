@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(which qemu-system-riscv64 2>/dev/null && qemu-system-riscv64 --version 2>&1 | head -3 || echo \"qemu-system-riscv64 NOT FOUND\")",
+      "Bash(which riscv64-linux-gnu-gcc 2>/dev/null && riscv64-linux-gnu-gcc --version 2>&1 | head -1 || echo \"riscv64-linux-gnu-gcc NOT FOUND\"; which riscv64-unknown-elf-gcc 2>/dev/null && riscv64-unknown-elf-gcc --version 2>&1 | head -1 || echo \"riscv64-unknown-elf-gcc NOT FOUND\"; which riscv64-linux-musl-gcc 2>/dev/null && riscv64-linux-musl-gcc --version 2>&1 | head -1 || echo \"riscv64-linux-musl-gcc NOT FOUND\")",
+      "Bash(which make 2>/dev/null && make --version 2>&1 | head -1 || echo \"make NOT FOUND\"; which objdump 2>/dev/null || which riscv64-linux-gnu-objdump 2>/dev/null || echo \"objdump NOT FOUND\"; which gdb 2>/dev/null || which riscv64-linux-gnu-gdb 2>/dev/null || which gdb-multiarch 2>/dev/null || echo \"gdb NOT FOUND\"; which cscope 2>/dev/null && cscope --version 2>&1 | head -1 || echo \"cscope NOT FOUND\"; which ctags 2>/dev/null && ctags --version 2>&1 | head -1 || echo \"ctags NOT FOUND\")",
+      "Bash(make all 2>&1)",
+      "Bash(riscv64-linux-gnu-objdump -h build/kernel.elf | head -20)",
+      "Bash(riscv64-linux-gnu-objdump -t build/kernel.elf | grep -E \"_start|_bss|_stack|_kernel\")",
+      "Bash(timeout 5 bash -c 'echo -e \"help\\\\ndmesg\\\\nhalt\" | make run' 2>&1 || true)",
+      "Bash(make cscope 2>&1 && ls -l cscope* tags 2>&1)",
+      "Bash(make clean 2>&1 && ls build/ 2>&1 || true; ls cscope* tags 2>&1 || true)",
+      "Bash(make clean 2>&1 && make all 2>&1)",
+      "Bash(timeout 5 bash -c 'echo -e \"trapinfo\\\\nexptest\\\\nhalt\" | make run' 2>&1 || true)",
+      "Bash(timeout 5 bash -c 'echo -e \"trapinfo\\\\nhalt\" | make run' 2>&1 || true)",
+      "Bash(timeout 5 bash -c '{ sleep 0.2; echo \"trapinfo\"; sleep 0.2; echo \"halt\"; } | make run' 2>&1 || true)"
+    ]
+  }
+}
